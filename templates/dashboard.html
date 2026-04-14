@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Bem-vindo, {{ user.username }} 👋</h2>
+
+<div class="cards">
+
+    <!-- Última corrida -->
+    <div class="card">
+        <h3>🏁 Última Corrida</h3>
+        <p>{{ last_race }}</p>
+    </div>
+
+    <!-- Top pilotos -->
+    <div class="card">
+        <h3>🧑‍✈️ Top Pilotos</h3>
+        <ul>
+            {% for driver in top_drivers %}
+                <li>{{ driver.name }} - {{ driver.points }} pts</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Top equipes -->
+    <div class="card">
+        <h3>🏎️ Top Construtores</h3>
+        <ul>
+            {% for team in top_teams %}
+                <li>{{ team.name }} - {{ team.points }} pts</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+{% endblock %}
