@@ -1,41 +1,124 @@
-{% extends 'base.html' %}
+﻿{% extends "base.html" %}
 
 {% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1>Bem-vindo, {{ user.username }}</h1>
+        <p class="subtitle">Acompanhe os principais resultados da última corrida e a classificação atualizada.</p>
+    </div>
+</section>
 
-<h2>Bem-vindo, {{ user.username }} 👋</h2>
+<section class="dashboard-grid" aria-label="Resumo da corrida">
+    <article class="card stat-card">
+        <div class="stat-label">
+            <span>Última corrida</span>
+            <span class="badge">Race</span>
+        </div>
+        <p class="stat-value">{{ last_race|default:"Dados indisponíveis" }}</p>
+    </article>
 
-<div class="cards">
+    <article class="card stat-card">
+        <div class="stat-label">
+            <span>Top pilotos</span>
+            <span class="badge">Top 5</span>
+        </div>
 
-    <!-- Última corrida -->
-<div class="card">
-    <h3>🏁 Última Corrida</h3>
-    <p>{{ last_race }}</p>
-</div>
-
-<!-- Top construtores -->
-<div class="card">
-    <h3>🏎️ Top Construtores</h3>
-    <ul>
-        {% for team in top_teams %}
-            <li>{{ team.name }} - {{ team.points }} pts</li>
-        {% empty %}
-            <li>Carregando dados...</li>
-        {% endfor %}
-    </ul>
-</div>
-
-    <!-- Top pilotos -->
-    <div class="card">
-        <h3>👨‍✈️ Top Pilotos</h3>
-        <ul>
+        <ul class="card-list">
             {% for driver in top_drivers %}
-                <li>P{{ driver.position }} - {{ driver.name }} ({{ driver.team }})</li>
+                <li>
+                    <span>
+                        <span class="name">{{ driver.name }}</span>
+                        <span class="team">{{ driver.team }}</span>
+                    </span>
+                    <span class="badge">P{{ driver.position }}</span>
+                </li>
             {% empty %}
                 <li>Carregando dados...</li>
             {% endfor %}
         </ul>
+    </article>
+
+    <article class="card stat-card">
+        <div class="stat-label">
+            <span>Top construtores</span>
+            <span class="badge">Pontos</span>
+        </div>
+
+        <ul class="card-list">
+            {% for team in top_teams %}
+                <li>
+                    <span class="name">{{ team.name }}</span>
+                    <span class="badge">{{ team.points }} pts</span>
+                </li>
+            {% empty %}
+                <li>Carregando dados...</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+
+<section class="table-section">
+    <h2>Classificação de pilotos</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Posição</th>
+                    <th>Piloto</th>
+                    <th>Equipe</th>
+                    <th>Pontos</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for driver in drivers_standings %}
+                    <tr>
+                        <td>{{ driver.position }}</td>
+                        <td>{{ driver.name }}</td>
+                        <td>{{ driver.team }}</td>
+                        <td>{{ driver.points }}</td>
+                        <td>{{ driver.status }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5">Nenhum dado disponível.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
+</section>
 
-</div>
+<section class="table-section">
+    <h2>Classificação de construtores</h2>
 
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Posição</th>
+                    <th>Equipe</th>
+                    <th>Pontos</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for team in constructors_standings %}
+                    <tr>
+                        <td>{{ team.position }}</td>
+                        <td>{{ team.name }}</td>
+                        <td>{{ team.points }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3">Nenhum dado disponível.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
 {% endblock %}
